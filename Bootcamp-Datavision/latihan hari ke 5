@@ -1,0 +1,17 @@
+materi case when dan inner join
+
+select 
+o.order_id, 
+u.first_name, 
+u.last_name, 
+o.status,
+case
+  when status = 'complete' then 'selesai'
+  when status = 'shipped' then 'dalam pengiriman'
+  when status = 'processing' then 'diproses'
+  when status = 'cancelled' then 'dibatalkan'
+  else 'lainnya'
+  end as order_category
+from `bigquery-public-data.thelook_ecommerce.orders` as o
+inner join `bigquery-public-data.thelook_ecommerce.users` as u
+on o.user_id = u.id;
